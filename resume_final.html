@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haja Mydeen J - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.5;
+            color: #000;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 8.5in;
+            height: auto;
+            margin: 0 auto;
+            background: white;
+            padding: 0.5in;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            line-height: 1.5;
+        }
+
+        .export-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+
+        .export-btn {
+            padding: 10px 20px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .export-btn:hover {
+            background: #0052a3;
+        }
+
+        .header {
+            margin-bottom: 15px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+        }
+
+        .name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 3px;
+        }
+
+        .title {
+            font-size: 13px;
+            color: #0066cc;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .contact-info {
+            font-size: 11px;
+            line-height: 1.4;
+            color: #000;
+        }
+
+        .contact-info span {
+            margin-right: 15px;
+        }
+
+        .contact-info a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .section {
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #000;
+            border-bottom: 1px solid #000;
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-text {
+            font-size: 11px;
+            line-height: 1.5;
+            color: #000;
+        }
+
+        .job {
+            margin-bottom: 10px;
+            page-break-inside: avoid;
+        }
+
+        .job-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #000;
+            display: inline;
+        }
+
+        .job-company {
+            font-size: 12px;
+            font-weight: bold;
+            color: #000;
+            display: inline;
+        }
+
+        .job-separator {
+            display: inline;
+            margin: 0 5px;
+            font-weight: bold;
+        }
+
+        .job-dates {
+            font-size: 11px;
+            color: #000;
+            margin-bottom: 4px;
+        }
+
+        .job-details {
+            font-size: 11px;
+            color: #000;
+            line-height: 1.5;
+        }
+
+        .job-details li {
+            margin-left: 20px;
+            margin-bottom: 3px;
+            list-style-type: disc;
+        }
+
+        .education-item {
+            margin-bottom: 8px;
+            font-size: 11px;
+        }
+
+        .project {
+            margin-bottom: 10px;
+            page-break-inside: avoid;
+        }
+
+        .project-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 2px;
+        }
+
+        .project-dates {
+            font-size: 11px;
+            color: #000;
+            margin-bottom: 3px;
+        }
+
+        .project-description {
+            font-size: 11px;
+            color: #000;
+            margin-bottom: 4px;
+        }
+
+        .project-details li {
+            margin-left: 20px;
+            margin-bottom: 3px;
+            list-style-type: disc;
+            font-size: 11px;
+        }
+
+        .skill-category {
+            margin-bottom: 8px;
+            font-size: 11px;
+        }
+
+        .skill-category-title {
+            font-weight: bold;
+            display: inline;
+        }
+
+        .skill-category-content {
+            display: inline;
+            margin-left: 5px;
+        }
+
+        .language-item {
+            margin-bottom: 4px;
+            font-size: 11px;
+        }
+
+        .language-name {
+            font-weight: bold;
+            display: inline;
+        }
+
+        .cert-item {
+            margin-bottom: 4px;
+            font-size: 11px;
+        }
+
+        .cert-name {
+            font-weight: bold;
+            display: inline;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .export-controls {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .export-controls {
+                position: static;
+                margin-bottom: 20px;
+                flex-direction: column;
+            }
+            .export-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="export-controls">
+        <button class="export-btn" id="printBtn">Print / Save as PDF</button>
+        <button class="export-btn" id="downloadBtn">Download as Word</button>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="name">HAJA MYDEEN J</div>
+            <div class="title">Full Stack Developer &amp; DevOps Enthusiast</div>
+            <div class="contact-info">
+                <span>+91 8108130081</span>
+                <span><a href="mailto:haja0786308@gmail.com">haja0786308@gmail.com</a></span>
+                <span><a href="https://www.linkedin.com/in/haja-mydeen-221a46148">linkedin.com/in/haja-mydeen-221a46148</a></span>
+                <span>Karaikkudi, Tamil Nadu</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <div class="section-title">Professional Summary</div>
+                <p class="summary-text">Results-oriented Full Stack Developer with 3+ years of experience in designing, developing, and deploying scalable web and mobile applications. Proven track record of leading development teams and managing training initiatives. Expertise in MERN stack, cloud deployment (AWS, Vercel, Netlify), and DevOps practices. Skilled in creating innovative solutions from admin tools to customer-facing platforms, with additional experience in digital marketing campaigns and content creation.</p>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Professional Experience</div>
+
+                <div class="job">
+                    <span class="job-title">Software Developer</span>
+                    <span class="job-separator">|</span>
+                    <span class="job-company">CISL (Center for Innovation and Software Learning)</span>
+                    <div class="job-dates">August 2025 - Present | Anna Nagar, Chennai</div>
+                    <ul class="job-details">
+                        <li>Lead development and training teams simultaneously, managing client projects and technical curriculum delivery</li>
+                        <li>Architect full-stack MERN applications including Melbeez (React.js/React Native), PhysiotherapyTracker, Find your College (React/Firebase), and internal CRM</li>
+                        <li>Deploy and manage applications on AWS (EC2, Beanstalk, Amplify, S3), Vercel, Netlify and Render</li>
+                        <li>Maintain company WordPress site on Hostinger; execute Meta and WhatsApp marketing campaigns</li>
+                        <li>Create technical YouTube content and ensure training material accuracy as team lead</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <span class="job-title">Software Developer</span>
+                    <span class="job-separator">|</span>
+                    <span class="job-company">KAR AI Solutions Pvt Ltd</span>
+                    <div class="job-dates">November 2023 - July 2025 | Karaikkudi</div>
+                    <p class="job-dates" style="margin-bottom: 8px; font-size: 11px;">A software development company focused on innovative tech solutions.</p>
+                    <ul class="job-details">
+                        <li>Built full-stack web applications using React.js, Node.js, Express.js, MongoDB, and MySQL</li>
+                        <li>Designed optimized database schemas in MongoDB and MySQL for efficient data storage</li>
+                        <li>Contributed to Melbeez Admin Tool during early development phase</li>
+                        <li>Developed complete React UI for Trussaid dashboard tracking API usage and costs</li>
+                        <li>Managed version control and team collaboration using Git and GitHub</li>
+                        <li>Containerized applications with Docker for consistent multi-environment deployment</li>
+                        <li>Configured HAProxy and Envoy for load balancing and request proxying</li>
+                        <li>Resolved technical issues across Windows and Linux Ubuntu environments</li>
+                        <li>Completed 3-month training period before confirmation based on performance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Education</div>
+                <div class="education-item">
+                    <strong>Bachelor of Engineering</strong> | <strong>M.I.E.T. Engineering College</strong> | August 2014 - May 2018 | Trichy | CGPA: 7.27 / 10
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Projects</div>
+
+                <div class="project">
+                    <div class="project-title">Private Servers Cold Start Mechanism</div>
+                    <div class="project-dates">Personal Interest Project</div>
+                    <div class="project-description">Innovative solution to reduce server overload by implementing idle time management for Docker containers</div>
+                    <ul class="project-details">
+                        <li>Technologies: MERN Stack, Docker</li>
+                        <li>Functionality: Automatically stops containers when idle timer reaches threshold; automatically restarts when user accesses the domain/URL</li>
+                        <li>Benefit: Optimizes server resources, reduces runtime costs, and improves infrastructure efficiency</li>
+                    </ul>
+                </div>
+
+                <div class="project">
+                    <div class="project-title">Melbeez App And Admin Tool</div>
+                    <div class="project-dates">May 2024 - Present</div>
+                    <div class="project-description">Comprehensive platform for tracking appliance warranties, receipts, and product information</div>
+                    <ul class="project-details">
+                        <li>Contributed to React Native-based warranty purchasing app and admin management tool using React.js, Redux, and RESTful APIs, implementing features like payment integration, user feeds, and warranty tracking</li>
+                        <li>Spearheaded implementation of social feed integration and Stripe payment integration</li>
+                        <li>Managed AWS and Docker deployments with the team</li>
+                        <li>Contributions: Worked on both KarAI Solutions (initial phase) and CISL (full development and launch)</li>
+                    </ul>
+                </div>
+
+                <div class="project">
+                    <div class="project-title">Shodat</div>
+                    <div class="project-dates">March 2024 - April 2024</div>
+                    <div class="project-description">Dynamic company website project</div>
+                    <ul class="project-details">
+                        <li>Led development of dynamic company website utilizing React.js, Tailwind CSS, Node.js, and PostgreSQL</li>
+                        <li>Designed and implemented robust features for customer data storage and management</li>
+                        <li>Ensured timely delivery and alignment with strategic business objectives</li>
+                    </ul>
+                </div>
+
+                <div class="project">
+                    <div class="project-title">Trussaid.AI</div>
+                    <div class="project-dates">August 2023 - February 2024</div>
+                    <div class="project-description">Platform focused on LLM access and AI operations</div>
+                    <ul class="project-details">
+                        <li>Built graphs and tables for LLM/AI-related calculations</li>
+                        <li>Designed and implemented UI features using React.js and Tailwind CSS to improve user engagement, optimize navigation, and streamline user workflows</li>
+                        <li>Contributed to platform's goal of centralizing LLM access</li>
+                    </ul>
+                </div>
+
+                <div class="project">
+                    <div class="project-title">Emediogix</div>
+                    <div class="project-dates">February 2023 - July 2023</div>
+                    <div class="project-description">Medical code display application with search functionality</div>
+                    <ul class="project-details">
+                        <li>Created responsive user interface with React.js and Material UI to showcase medical codes effectively</li>
+                        <li>Integrated search features allowing users to swiftly retrieve specific medical codes</li>
+                        <li>Designed clear data visualizations using optimized tabular formats for better data presentation</li>
+                        <li>Enhanced usability and accessibility, ensuring intuitive user experience</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Technical Skills</div>
+
+                <div class="skill-category">
+                    <span class="skill-category-title">Front-end:</span>
+                    <span class="skill-category-content">HTML, CSS, JavaScript, React.js, GitHub, Redux, Tailwind CSS, Material UI (MUI), Bootstrap, React Native, React Query</span>
+                </div>
+
+                <div class="skill-category">
+                    <span class="skill-category-title">Back-end:</span>
+                    <span class="skill-category-content">Express.js, Node.js, Python</span>
+                </div>
+
+                <div class="skill-category">
+                    <span class="skill-category-title">Database:</span>
+                    <span class="skill-category-content">MongoDB, MySQL, PostgreSQL</span>
+                </div>
+
+                <div class="skill-category">
+                    <span class="skill-category-title">DevOps:</span>
+                    <span class="skill-category-content">Ubuntu, Docker, AWS EC2, AWS S3, Vercel, Netlify, Render</span>
+                </div>
+
+                <div class="skill-category">
+                    <span class="skill-category-title">LLM Frameworks:</span>
+                    <span class="skill-category-content">Ollama, LangChain, LlamaIndex</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Languages</div>
+                <div class="language-item">
+                    <span class="language-name">Tamil:</span> Native
+                </div>
+                <div class="language-item">
+                    <span class="language-name">English:</span> Proficient
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Certifications</div>
+                <div class="cert-item">
+                    <span class="cert-name">AWSome Day Online Conference</span> - Amazon Web Services (2025)
+                </div>
+                <div class="cert-item">
+                    <span class="cert-name">AI Conclave</span> - Amazon Web Services (2025)
+                </div>
+                <div class="cert-item">
+                    <span class="cert-name">MongoDB Developer Certificates (4)</span> - MongoDB (2025)
+                </div>
+                <div class="cert-item">
+                    <span class="cert-name">S.O.L.I.D Principles</span> - Scaler (2025)
+                </div>
+                <div class="cert-item">
+                    <span class="cert-name">Low Level Design of Payment App</span> - Scaler (2025)
+                </div>
+                <div class="cert-item">
+                    <span class="cert-name">Design Seamless Notification Service</span> - Scaler (2025)
+                </div>
+                <div class="cert-item">
+                    <span class="cert-name">Understanding LLAMA Model Architecture</span> - Scaler (2025)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('printBtn').addEventListener('click', function() {
+            window.print();
+        });
+
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            try {
+                let html = '<html><head><meta charset="UTF-8"><style>';
+                html += 'body { font-family: Arial, sans-serif; margin: 0.5in; } ';
+                html += '.header { margin-bottom: 15pt; border-bottom: 2px solid #000; padding-bottom: 10pt; } ';
+                html += '.name { font-size: 24pt; font-weight: bold; } ';
+                html += '.title { font-size: 13pt; color: #0066cc; font-weight: bold; margin-top: 5pt; } ';
+                html += '.section-title { font-size: 12pt; font-weight: bold; border-bottom: 1px solid #000; padding-bottom: 4pt; margin: 12pt 0 8pt 0; } ';
+                html += 'p { font-size: 11pt; margin: 4pt 0; line-height: 1.5; } ';
+                html += 'ul { margin-left: 20pt; margin-bottom: 10pt; } ';
+                html += 'li { font-size: 11pt; margin-bottom: 3pt; } ';
+                html += '.job { margin-bottom: 12pt; } ';
+                html += '.project { margin-bottom: 12pt; } ';
+                html += '</style></head><body>';
+
+                html += '<div class="header">';
+                html += '<div class="name">HAJA MYDEEN J</div>';
+                html += '<div class="title">Full Stack Developer &amp; DevOps Enthusiast</div>';
+                html += '<p style="font-size: 11pt; margin-top: 8pt;">+91 8108130081 | haja0786308@gmail.com | linkedin.com/in/haja-mydeen-221a46148 | Karaikkudi, Tamil Nadu</p>';
+                html += '</div>';
+
+                html += '<div class="section-title">Professional Summary</div>';
+                html += '<p>Results-oriented Full Stack Developer with 3+ years of experience in designing, developing, and deploying scalable web and mobile applications. Proven track record of leading development teams and managing training initiatives. Expertise in MERN stack, cloud deployment (AWS, Vercel, Netlify), and DevOps practices. Skilled in creating innovative solutions from admin tools to customer-facing platforms, with additional experience in digital marketing campaigns and content creation.</p>';
+
+                html += '<div class="section-title">Professional Experience</div>';
+                html += '<div class="job"><strong>Software Developer</strong> | <strong>CISL (Center for Innovation and Software Learning)</strong><br/>August 2025 - Present | Anna Nagar, Chennai<ul>';
+                html += '<li>Lead development and training teams simultaneously, managing client projects and technical curriculum delivery</li>';
+                html += '<li>Architect full-stack MERN applications including Melbeez (React.js/React Native), PhysiotherapyTracker, FinWithCollege (React/Firebase), and internal CRM</li>';
+                html += '<li>Deploy and manage applications on AWS (EC2, Beanstalk, Amplify, S3), Vercel, Netlify and Render</li>';
+                html += '<li>Maintain company WordPress site on Hostinger; execute Meta and WhatsApp marketing campaigns</li>';
+                html += '<li>Create technical YouTube content and ensure training material accuracy as team lead</li>';
+                html += '</ul></div>';
+
+                html += '<div class="job"><strong>Software Developer</strong> | <strong>KAR AI Solutions Pvt Ltd</strong><br/>November 2023 - July 2025 | Karaikkudi<br/><p style="font-size: 11pt;">A software development company focused on innovative tech solutions.</p><ul>';
+                html += '<li>Built full-stack web applications using React.js, Node.js, Express.js, MongoDB, and MySQL</li>';
+                html += '<li>Designed optimized database schemas in MongoDB and MySQL for efficient data storage</li>';
+                html += '<li>Contributed to Melbeez Admin Tool during early development phase</li>';
+                html += '<li>Developed complete React UI for Trussaid dashboard tracking API usage and costs</li>';
+                html += '<li>Managed version control and team collaboration using Git and GitHub</li>';
+                html += '<li>Containerized applications with Docker for consistent multi-environment deployment</li>';
+                html += '<li>Configured HAProxy and Envoy for load balancing and request proxying</li>';
+                html += '<li>Resolved technical issues across Windows and Linux Ubuntu environments</li>';
+                html += '<li>Completed 3-month training period before confirmation based on performance</li>';
+                html += '</ul></div>';
+
+                html += '<div class="section-title">Education</div>';
+                html += '<p><strong>Bachelor of Engineering</strong> | <strong>M.I.E.T. Engineering College</strong> | August 2014 - May 2018 | Trichy | CGPA: 7.27/10</p>';
+
+                html += '<div class="section-title">Projects</div>';
+                html += '<div class="project"><strong>Private Servers Cold Start Mechanism</strong> (Personal Interest Project)<br/><p>Innovative solution to reduce server overload by implementing idle time management for Docker containers</p><ul>';
+                html += '<li>Technologies: MERN Stack, Docker</li>';
+                html += '<li>Functionality: Automatically stops containers when idle timer reaches threshold; automatically restarts when user accesses the domain/URL</li>';
+                html += '<li>Benefit: Optimizes server resources, reduces runtime costs, and improves infrastructure efficiency</li>';
+                html += '</ul></div>';
+
+                html += '<div class="project"><strong>Melbeez App And Admin Tool</strong> (May 2024 - Present)<br/><p>Comprehensive platform for tracking appliance warranties, receipts, and product information</p><ul>';
+                html += '<li>Contributed to React Native-based warranty purchasing app and admin management tool using React.js, Redux, and RESTful APIs, implementing features like payment integration, user feeds, and warranty tracking</li>';
+                html += '<li>Spearheaded implementation of social feed integration and Stripe payment integration</li>';
+                html += '<li>Managed AWS and Docker deployments with the team</li>';
+                html += '<li>Contributions: Worked on both KarAI Solutions (initial phase) and CISL (full development and launch)</li>';
+                html += '</ul></div>';
+
+                html += '<div class="project"><strong>Shodat</strong> (March 2024 - April 2024)<br/><p>Dynamic company website project</p><ul>';
+                html += '<li>Led development of dynamic company website utilizing React.js, Tailwind CSS, Node.js, and PostgreSQL</li>';
+                html += '<li>Designed and implemented robust features for customer data storage and management</li>';
+                html += '<li>Ensured timely delivery and alignment with strategic business objectives</li>';
+                html += '</ul></div>';
+
+                html += '<div class="project"><strong>Trussaid.AI</strong> (August 2023 - February 2024)<br/><p>Platform focused on LLM access and AI operations</p><ul>';
+                html += '<li>Built graphs and tables for LLM/AI-related calculations</li>';
+                html += '<li>Designed and implemented UI features using React.js and Tailwind CSS to improve user engagement, optimize navigation, and streamline user workflows</li>';
+                html += '<li>Contributed to platform\'s goal of centralizing LLM access</li>';
+                html += '</ul></div>';
+
+                html += '<div class="project"><strong>Emediogix</strong> (February 2023 - July 2023)<br/><p>Medical code display application with search functionality</p><ul>';
+                html += '<li>Created responsive user interface with React.js and Material UI to showcase medical codes effectively</li>';
+                html += '<li>Integrated search features allowing users to swiftly retrieve specific medical codes</li>';
+                html += '<li>Designed clear data visualizations using optimized tabular formats for better data presentation</li>';
+                html += '<li>Enhanced usability and accessibility, ensuring intuitive user experience</li>';
+                html += '</ul></div>';
+
+                html += '<div class="section-title">Technical Skills</div>';
+                html += '<p><strong>Front-end:</strong> HTML, CSS, JavaScript, React.js, GitHub, Redux, Tailwind CSS, Material UI (MUI), Bootstrap, React Native, React Query</p>';
+                html += '<p><strong>Back-end:</strong> Express.js, Node.js, Python</p>';
+                html += '<p><strong>Database:</strong> MongoDB, MySQL, PostgreSQL</p>';
+                html += '<p><strong>DevOps:</strong> Ubuntu, Docker, AWS EC2, AWS S3, Vercel, Netlify, Render</p>';
+                html += '<p><strong>LLM Frameworks:</strong> Ollama, LangChain, LlamaIndex</p>';
+
+                html += '<div class="section-title">Languages</div>';
+                html += '<p><strong>Tamil:</strong> Native<br/><strong>English:</strong> Proficient</p>';
+
+                html += '<div class="section-title">Certifications</div>';
+                html += '<p>AWSome Day Online Conference - Amazon Web Services (2025)<br/>';
+                html += 'AI Conclave - Amazon Web Services (2025)<br/>';
+                html += 'MongoDB Developer Certificates (4) - MongoDB (2025)<br/>';
+                html += 'S.O.L.I.D Principles - Scaler (2025)<br/>';
+                html += 'Low Level Design of Payment App - Scaler (2025)<br/>';
+                html += 'Design Seamless Notification Service - Scaler (2025)<br/>';
+                html += 'Understanding LLAMA Model Architecture - Scaler (2025)</p>';
+
+                html += '</body></html>';
+
+                const blob = new Blob([html], { type: 'application/vnd.ms-word' });
+                const url = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Haja_Mydeen_Resume.doc';
+                document.body.appendChild(link);
+                link.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(link);
+
+                alert('Resume downloaded successfully!');
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error downloading. Try printing to PDF instead.');
+            }
+        });
+    </script>
+</body>
+</html>
